@@ -3,7 +3,7 @@ import FamiliarCore
 
 let usage = """
 usage: familiar <command>
-  scan [--model MODEL]                     見回りを 1 回行う（既定: haiku → sonnet の 2 段。指定時は 1 段）
+  scan [--model MODEL]                     見回りを 1 回行う（既定: sonnet → sonnet の 2 段。指定時は 1 段）
   tick                                     launchd 用。予定に合えば見回る
   status                                   最後の見回りと当日の使用量
   schedule                                 見回りの予定を JSON で表示する（config.json の値と既定値）
@@ -79,13 +79,13 @@ func run() throws {
         let args = try Args(rest, valued: ["--model"])
         let scanner = Scanner(paths: paths)
         let model = args.options["--model"]
-        guard let report = try scanner.scan(triage: model ?? "haiku", refine: model == nil ? "sonnet" : nil) else {
+        guard let report = try scanner.scan(triage: model ?? "sonnet", refine: model == nil ? "sonnet" : nil) else {
             print("別の見回りが実行中です")
             return
         }
         printReport(report)
     case "tick":
-        if let (trigger, report) = try Scanner(paths: paths).tick(triage: "haiku", refine: "sonnet") {
+        if let (trigger, report) = try Scanner(paths: paths).tick(triage: "sonnet", refine: "sonnet") {
             print("tick: \(trigger.rawValue)")
             printReport(report)
         }

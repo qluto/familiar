@@ -87,7 +87,7 @@ public struct Scanner {
         let prompts = paths.prompts
         let schema = try String(contentsOf: prompts.appendingPathComponent("suggestions.schema.json"), encoding: .utf8)
         func stage(_ model: String, _ prompt: String, _ label: String) throws -> (ScanOutput, RunOutcome) {
-            let args = ClaudeRunner.baseArguments(model: model, schema: schema, maxTurns: 40, budget: "2")
+            let args = ClaudeRunner.baseArguments(model: model, schema: schema, maxTurns: 40, budget: "3")
             let outcome = try runner.run(prompt: prompt, arguments: args, cwd: paths.state, label: label)
             return (try outcome.structured(ScanOutput.self), outcome)
         }

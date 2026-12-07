@@ -21,13 +21,14 @@ public struct ClaudeRunner {
     }
 
     /// 権限はエージェントとユーザーの設定に任せる。hook は無人の実行で動かさない。
+    /// advisor も止める。ユーザー設定の advisorModel が効くと、呼ぶたびに履歴を全部上位モデルへ送り、1 回で予算を超える。
     static func baseArguments(model: String, schema: String, maxTurns: Int, budget: String) -> [String] {
         [
             "--model", model, "--max-turns", String(maxTurns), "--max-budget-usd", budget,
             "--output-format", "stream-json", "--verbose", "--no-session-persistence",
             "--json-schema", schema,
             "--setting-sources", "user",
-            "--settings", #"{"disableAllHooks":true}"#,
+            "--settings", #"{"disableAllHooks":true,"advisorModel":""}"#,
         ]
     }
 
