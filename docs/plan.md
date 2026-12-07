@@ -54,6 +54,7 @@ claude -p "<prompts/scan.md + 前回以降の範囲 + 未処理・却下済み�
 - 出力: `coverage[]` = `{source, status(ok|partial|failed), note}` と `suggestions[]` = `{dedupe_key, title, why, sources[{kind, url, excerpt}], urgency, effort, kind(code|reply|meeting_prep|follow_up|other), linear_draft{team, title, description, due}, confidence}`
 - 重複を除く: `dedupe_key`（出典 URL ベース）と Linear の既存 issue 検索で、出したことがあるもの・すでに issue 化されたものを除く
 - 2 段構え: Haiku で動きの有無と候補を見て、既知を除いた候補があれば Sonnet で本文を読み下書きを作る。Sonnet だけだと 6 情報源で 1 日約 $5.5 相当になるため（S2）。候補の取りこぼしは P2 で確認する
+  - 2026-12-07: 1 段目も Sonnet にした。あわせて無人の実行では advisor を止めた（ユーザー設定の advisorModel が効き、1 回呼ぶと $1.5〜2.7 かかって予算 $2 を超えていた）。1 段の予算は $3 に上げた
 
 ### 3.2 採用時の書き込み（別プロセス・書き込み専用）
 - 採用した提案の **確定済みの値** だけを渡し、`mcp__claude_ai_Linear__save_issue` だけを許可した `claude -p` で作る
